@@ -27,18 +27,29 @@ def page_text(raw_html: str) -> str:
     return re.sub(r"\s+", " ", html.unescape(t)).strip()
 
 
-def parse_rate(text: str):
-    """Retourne None ou {rate, upto, candidates}. rate = premier taux hors blocs sponsorisés."""
+def parse_rate(text: str, rate_regex: str = None):
+    """Retourne None ou {rate, upto, candidates, context}.
+
+    Sans rate_regex : premier taux « X % de cashback » hors blocs sponsorisés.
+    Avec rate_regex : uniquement les correspondances de cette expression (groupe 1 = nombre),
+    par exemple « 6%remboursés sur votre achat » sur Widilo, qui ignore les autres bandeaux.
+    """
     cands = []
-    prev_end = 0
-    for m in RATE_RE.finditer(text):
-        # Contexte = texte entre le taux précédent et celui-ci (60 car. max) : un marqueur
-        # « sponsorisé » ne doit pas contaminer le taux suivant.
-        context = text[max(prev_end, m.start() - 60):m.start()]
-        prev_end = m.end()
-        if SKIP_CONTEXT_RE.search(context):
-            continue
-        cands.append({"rate": float(m.group(2).replace(",", ".")), "upto": bool(m.group(1))})
+    if rate_regex:
+        for m in re.finditer(rate_regex, text, re.I):
+            cands.append({"rate": float(m.group(1).replace(",", ".")), "upto": False,
+                          "context": text[max(0, m.start() - 50):m.end() + 30]})
+    else:
+        prev_end = 0
+        for m in RATE_RE.finditer(text):
+            # Contexte = texte entre le taux précédent et celui-ci (60 car. max) : un marqueur
+            # « sponsorisé » ne doit pas contaminer le taux suivant.
+            before = text[max(prev_end, m.start() - 60):m.start()]
+            prev_end = m.end()
+            if SKIP_CONTEXT_RE.search(before):
+                continue
+            cands.append({"rate": float(m.group(2).replace(",", ".")), "upto": bool(m.group(1)),
+                          "context": text[max(0, m.start() - 50):m.end() + 30]})
     if not cands:
         return None
     first = cands[0]
@@ -47,6 +58,7 @@ def parse_rate(text: str):
         "upto": first["upto"],
         "candidates": [c["rate"] for c in cands],
         "ambiguous": len({c["rate"] for c in cands}) > 1,
+        "context": first["context"],
     }
 
 
@@ -100,7 +112,7 @@ def main():
             row["error"] = "URL non renseignée dans sources.json"
         else:
             try:
-                parsed = parse_rate(page_text(fetch(s["url"])))
+                parsed = parse_rate(page_text(fetch(s["url"])), s.get("rate_regex"))
                 if parsed is None:
                     row["error"] = "Aucun taux reconnu dans la page"
                 else:
@@ -109,6 +121,8 @@ def main():
                 row["error"] = f"{type(e).__name__}: {e}"
         rows.append(row)
         print(f"{s['site']:8} {s['merchant']:11} rate={row['rate']} error={row['error']}")
+        if row.get("context"):
+            print(f"         contexte : ...{row['context']}...")
 
     out = {
         "updated": datetime.now(ZoneInfo("Europe/Paris")).isoformat(timespec="minutes"),

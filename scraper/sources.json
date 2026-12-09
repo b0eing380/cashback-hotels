@@ -6,19 +6,69 @@
     "marriott": "Marriott"
   },
   "sources": [
-    {"site": "iGraal", "merchant": "hotels-com", "url": "https://fr.igraal.com/codes-promo/hotels-com/bon-de-reduction"},
-    {"site": "iGraal", "merchant": "accor", "url": "https://fr.igraal.com/codes-promo/accorhotels-com/code-preferentiel"},
-    {"site": "iGraal", "merchant": "accor-be", "url": null},
-    {"site": "iGraal", "merchant": "marriott", "url": "https://fr.igraal.com/codes-promo/marriott"},
-
-    {"site": "Widilo", "merchant": "hotels-com", "url": "https://www.widilo.fr/code-promo/hotels-com"},
-    {"site": "Widilo", "merchant": "accor", "url": "https://www.widilo.fr/code-promo/all-accor-live-limitless"},
-    {"site": "Widilo", "merchant": "accor-be", "url": null},
-    {"site": "Widilo", "merchant": "marriott", "url": "https://www.widilo.fr/code-promo/marriott-international"},
-
-    {"site": "Poulpeo", "merchant": "hotels-com", "url": "https://www.poulpeo.com/reductions-hotels-com.htm"},
-    {"site": "Poulpeo", "merchant": "accor", "url": "https://www.poulpeo.com/reductions-accorhotels.htm"},
-    {"site": "Poulpeo", "merchant": "accor-be", "url": "https://www.poulpeo.com/reductions-all-accor-live-limitless-belgique.htm"},
-    {"site": "Poulpeo", "merchant": "marriott", "url": "https://www.poulpeo.com/reductions-marriott.htm"}
+    {
+      "site": "iGraal",
+      "merchant": "hotels-com",
+      "url": "https://fr.igraal.com/codes-promo/hotels-com/bon-de-reduction"
+    },
+    {
+      "site": "iGraal",
+      "merchant": "accor",
+      "url": "https://fr.igraal.com/codes-promo/accorhotels-com/code-preferentiel"
+    },
+    {
+      "site": "iGraal",
+      "merchant": "accor-be",
+      "url": "https://fr.igraal.com/codes-promo/accor-belgique"
+    },
+    {
+      "site": "iGraal",
+      "merchant": "marriott",
+      "url": "https://fr.igraal.com/codes-promo/marriott"
+    },
+    {
+      "site": "Widilo",
+      "merchant": "hotels-com",
+      "url": "https://www.widilo.fr/code-promo/hotels-com",
+      "rate_regex": "(\\d+(?:[.,]\\d+)?)\\s*%\\s*rembours\\w*\\s+sur\\s+votre\\s+achat"
+    },
+    {
+      "site": "Widilo",
+      "merchant": "accor",
+      "url": "https://www.widilo.fr/code-promo/all-accor-live-limitless",
+      "rate_regex": "(\\d+(?:[.,]\\d+)?)\\s*%\\s*rembours\\w*\\s+sur\\s+votre\\s+achat"
+    },
+    {
+      "site": "Widilo",
+      "merchant": "accor-be",
+      "url": null,
+      "rate_regex": "(\\d+(?:[.,]\\d+)?)\\s*%\\s*rembours\\w*\\s+sur\\s+votre\\s+achat"
+    },
+    {
+      "site": "Widilo",
+      "merchant": "marriott",
+      "url": "https://www.widilo.fr/code-promo/marriott-international",
+      "rate_regex": "(\\d+(?:[.,]\\d+)?)\\s*%\\s*rembours\\w*\\s+sur\\s+votre\\s+achat"
+    },
+    {
+      "site": "Poulpeo",
+      "merchant": "hotels-com",
+      "url": "https://www.poulpeo.com/reductions-hotels-com.htm"
+    },
+    {
+      "site": "Poulpeo",
+      "merchant": "accor",
+      "url": "https://www.poulpeo.com/reductions-accorhotels.htm"
+    },
+    {
+      "site": "Poulpeo",
+      "merchant": "accor-be",
+      "url": "https://www.poulpeo.com/reductions-all-accor-live-limitless-belgique.htm"
+    },
+    {
+      "site": "Poulpeo",
+      "merchant": "marriott",
+      "url": "https://www.poulpeo.com/reductions-marriott.htm"
+    }
   ]
 }

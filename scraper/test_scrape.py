@@ -16,7 +16,22 @@ WIDILO_HOTELS = "Cashback Hotels.com 6%remboursés sur votre achat +5€ offerts
 WIDILO_MARRIOTT = "Cashback Marriott International 1%remboursés sur votre achat +5€ offerts"
 
 
+WIDILO_RX = r"(\d+(?:[.,]\d+)?)\s*%\s*rembours\w*\s+sur\s+votre\s+achat"
+# Bandeaux d'autres marchands + un « 40 % » parasite AVANT le vrai taux de l'enseigne.
+WIDILO_PAGE = ("SUPER CASHBACK : Jusqu'à 40% remboursés chez Temu ! Cashback populaires Temu 28% iHerb 7,2% Boost 40% de cashback "
+               "Cashback Hotels.com 5% remboursés sur votre achat +5€ offerts à l'inscription")
+
+
 class Parse(unittest.TestCase):
+    def test_widilo_regex_ignore_les_bandeaux(self):
+        r = parse_rate(WIDILO_PAGE, WIDILO_RX)
+        self.assertEqual(r["rate"], 5.0)
+        self.assertEqual(r["candidates"], [5.0])
+        self.assertIn("Cashback Hotels.com", r["context"])
+
+    def test_widilo_regex_sans_taux(self):
+        self.assertIsNone(parse_rate("Jusqu'à 40% remboursés chez Temu ! Temu 28% Boost 40% de cashback", WIDILO_RX))
+
     def test_igraal_ignore_le_bloc_sponsorise(self):
         r = parse_rate(IGRAAL_HOTELS)
         self.assertEqual(r["rate"], 4.0)
