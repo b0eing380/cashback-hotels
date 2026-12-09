@@ -1,0 +1,226 @@
+{
+  "updated": "2026-12-09T17:28+01:00",
+  "merchants": {
+    "hotels-com": "Hotels.com",
+    "accor": "Accor",
+    "accor-be": "Accor Belgique",
+    "marriott": "Marriott"
+  },
+  "rows": [
+    {
+      "site": "iGraal",
+      "merchant": "hotels-com",
+      "url": "https://fr.igraal.com/codes-promo/hotels-com/bon-de-reduction",
+      "rate": 4.0,
+      "upto": false,
+      "ambiguous": true,
+      "candidates": [
+        4.0,
+        4.0,
+        4.0,
+        4.0,
+        4.0,
+        4.0,
+        4.0,
+        4.0,
+        10.0,
+        3.0,
+        4.0
+      ],
+      "error": null
+    },
+    {
+      "site": "iGraal",
+      "merchant": "accor",
+      "url": "https://fr.igraal.com/codes-promo/accorhotels-com/code-preferentiel",
+      "rate": 4.0,
+      "upto": false,
+      "ambiguous": true,
+      "candidates": [
+        4.0,
+        4.0,
+        4.0,
+        4.0,
+        4.0,
+        4.0,
+        4.0,
+        4.0,
+        3.0,
+        4.0
+      ],
+      "error": null
+    },
+    {
+      "site": "iGraal",
+      "merchant": "accor-be",
+      "url": null,
+      "rate": null,
+      "upto": false,
+      "ambiguous": false,
+      "candidates": [],
+      "error": "URL non renseignée dans sources.json"
+    },
+    {
+      "site": "iGraal",
+      "merchant": "marriott",
+      "url": "https://fr.igraal.com/codes-promo/marriott",
+      "rate": 1.7,
+      "upto": false,
+      "ambiguous": true,
+      "candidates": [
+        1.7,
+        1.7,
+        1.7,
+        1.7,
+        1.7,
+        1.7,
+        3.0,
+        1.7
+      ],
+      "error": null
+    },
+    {
+      "site": "Widilo",
+      "merchant": "hotels-com",
+      "url": "https://www.widilo.fr/code-promo/hotels-com",
+      "rate": 40.0,
+      "upto": true,
+      "ambiguous": true,
+      "candidates": [
+        40.0,
+        4.5
+      ],
+      "error": null
+    },
+    {
+      "site": "Widilo",
+      "merchant": "accor",
+      "url": "https://www.widilo.fr/code-promo/all-accor-live-limitless",
+      "rate": 40.0,
+      "upto": true,
+      "ambiguous": true,
+      "candidates": [
+        40.0,
+        5.0
+      ],
+      "error": null
+    },
+    {
+      "site": "Widilo",
+      "merchant": "accor-be",
+      "url": null,
+      "rate": null,
+      "upto": false,
+      "ambiguous": false,
+      "candidates": [],
+      "error": "URL non renseignée dans sources.json"
+    },
+    {
+      "site": "Widilo",
+      "merchant": "marriott",
+      "url": "https://www.widilo.fr/code-promo/marriott-international",
+      "rate": 40.0,
+      "upto": true,
+      "ambiguous": true,
+      "candidates": [
+        40.0,
+        1.0
+      ],
+      "error": null
+    },
+    {
+      "site": "Poulpeo",
+      "merchant": "hotels-com",
+      "url": "https://www.poulpeo.com/reductions-hotels-com.htm",
+      "rate": null,
+      "upto": false,
+      "ambiguous": false,
+      "candidates": [],
+      "error": "HTTPError: HTTP Error 403: Forbidden"
+    },
+    {
+      "site": "Poulpeo",
+      "merchant": "accor",
+      "url": "https://www.poulpeo.com/reductions-accorhotels.htm",
+      "rate": null,
+      "upto": false,
+      "ambiguous": false,
+      "candidates": [],
+      "error": "HTTPError: HTTP Error 403: Forbidden"
+    },
+    {
+      "site": "Poulpeo",
+      "merchant": "accor-be",
+      "url": "https://www.poulpeo.com/reductions-all-accor-live-limitless-belgique.htm",
+      "rate": null,
+      "upto": false,
+      "ambiguous": false,
+      "candidates": [],
+      "error": "HTTPError: HTTP Error 403: Forbidden"
+    },
+    {
+      "site": "Poulpeo",
+      "merchant": "marriott",
+      "url": "https://www.poulpeo.com/reductions-marriott.htm",
+      "rate": null,
+      "upto": false,
+      "ambiguous": false,
+      "candidates": [],
+      "error": "HTTPError: HTTP Error 403: Forbidden"
+    }
+  ],
+  "recommendation": {
+    "message": "Ce soir, il faudrait choisir un hôtel sur Accor : le cashback Widilo de 40 % est le plus intéressant aujourd'hui (taux « jusqu'à », non garanti). Égalité avec : Hotels.com (Widilo), Marriott (Widilo). Ensuite : Accor iGraal 4 %, Hotels.com iGraal 4 %. (6 source(s) non relevée(s).)",
+    "best": {
+      "merchant": "accor",
+      "site": "Widilo",
+      "rate": 40.0
+    },
+    "ranking": [
+      {
+        "merchant": "accor",
+        "site": "Widilo",
+        "rate": 40.0,
+        "upto": true
+      },
+      {
+        "merchant": "hotels-com",
+        "site": "Widilo",
+        "rate": 40.0,
+        "upto": true
+      },
+      {
+        "merchant": "marriott",
+        "site": "Widilo",
+        "rate": 40.0,
+        "upto": true
+      },
+      {
+        "merchant": "accor",
+        "site": "iGraal",
+        "rate": 4.0,
+        "upto": false
+      },
+      {
+        "merchant": "hotels-com",
+        "site": "iGraal",
+        "rate": 4.0,
+        "upto": false
+      },
+      {
+        "merchant": "marriott",
+        "site": "iGraal",
+        "rate": 1.7,
+        "upto": false
+      }
+    ],
+    "missing": [
+      "Accor Belgique / iGraal",
+      "Accor Belgique / Widilo",
+      "Hotels.com / Poulpeo",
+      "Accor / Poulpeo",
+      "Accor Belgique / Poulpeo",
+      "Marriott / Poulpeo"
+    ]
+  }
+}
