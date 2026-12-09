@@ -43,48 +43,9 @@
     },
     {
       "site": "Widilo",
-      "merchant": "accor-be",
-      "url": null,
-      "rate_regex": "(\\d+(?:[.,]\\d+)?)\\s*%\\s*rembours\\w*\\s+sur\\s+votre\\s+achat",
-      "upto": true
-    },
-    {
-      "site": "Widilo",
       "merchant": "marriott",
       "url": "https://www.widilo.fr/code-promo/marriott-international",
       "rate_regex": "(\\d+(?:[.,]\\d+)?)\\s*%\\s*rembours\\w*\\s+sur\\s+votre\\s+achat"
-    },
-    {
-      "site": "Poulpeo",
-      "merchant": "hotels-com",
-      "url": "https://www.poulpeo.com/reductions-hotels-com.htm",
-      "browser": true,
-      "upto": true,
-      "rate_regex": "jusqu['’]à\\s*(\\d+(?:[.,]\\d+)?)\\s*%\\s*rembours\\w*\\s+sur\\s+vos\\s+achats"
-    },
-    {
-      "site": "Poulpeo",
-      "merchant": "accor",
-      "url": "https://www.poulpeo.com/reductions-accorhotels.htm",
-      "browser": true,
-      "upto": true,
-      "rate_regex": "jusqu['’]à\\s*(\\d+(?:[.,]\\d+)?)\\s*%\\s*rembours\\w*\\s+sur\\s+vos\\s+achats"
-    },
-    {
-      "site": "Poulpeo",
-      "merchant": "accor-be",
-      "url": "https://www.poulpeo.com/reductions-all-accor-live-limitless-belgique.htm",
-      "browser": true,
-      "upto": true,
-      "rate_regex": "jusqu['’]à\\s*(\\d+(?:[.,]\\d+)?)\\s*%\\s*rembours\\w*\\s+sur\\s+vos\\s+achats"
-    },
-    {
-      "site": "Poulpeo",
-      "merchant": "marriott",
-      "url": "https://www.poulpeo.com/reductions-marriott.htm",
-      "browser": true,
-      "upto": true,
-      "rate_regex": "jusqu['’]à\\s*(\\d+(?:[.,]\\d+)?)\\s*%\\s*rembours\\w*\\s+sur\\s+vos\\s+achats"
     }
   ]
 }

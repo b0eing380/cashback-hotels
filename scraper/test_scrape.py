@@ -78,25 +78,5 @@ class Recommend(unittest.TestCase):
         self.assertIsNone(recommend([row("A", "accor", None)], M)["best"])
 
 
-POULPEO_RX = r"jusqu['’]à\s*(\d+(?:[.,]\d+)?)\s*%\s*rembours\w*\s+sur\s+vos\s+achats"
-# Texte reconstitué à partir de la capture de la page Poulpeo Accor (ordre d'apparition).
-POULPEO_ACCOR = ("BON PLAN ALL - Accor Live Limitless vous offre jusqu'à 9% sur vos déplacements professionnels "
-                 "Cashback ALL - Accor Live Limitless POULPEO Exclusif membre Jusqu'à 5% remboursés sur vos achats "
-                 "CASHBACK SUR BON D'ACHAT Achetez un bon d'achat ALL - Accor Live Limitless et obtenez "
-                 "immédiatement 5% de cashback")
-
-
-class Poulpeo(unittest.TestCase):
-    def test_ignore_bon_plan_et_bon_d_achat(self):
-        r = parse_rate(POULPEO_ACCOR, POULPEO_RX)
-        self.assertEqual((r["rate"], r["candidates"]), (5.0, [5.0]))
-
-    def test_coupons_seulement(self):
-        self.assertIsNone(parse_rate("BON PLAN vous offre jusqu'à 9% sur vos déplacements. Code promo -10%", POULPEO_RX))
-
-    def test_apostrophe_typographique(self):
-        self.assertEqual(parse_rate("Jusqu’à 4,5% remboursés sur vos achats", POULPEO_RX)["rate"], 4.5)
-
-
 if __name__ == "__main__":
     unittest.main()
