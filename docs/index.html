@@ -21,6 +21,8 @@
 
   .top { display:flex; justify-content:space-between; font-size:.8rem; letter-spacing:.1em; color:var(--cy); }
   .top .upd.old { color:var(--am); }
+  .top .upd.scan { color:var(--cy); animation: pulse 1s step-end infinite; }
+  @keyframes pulse { 50% { opacity:.35; } }
   .big { margin-top:14px; text-align:center; font-size:clamp(96px, 32vw, 150px); font-weight:500; line-height:1;
          letter-spacing:-.04em; font-variant-numeric: tabular-nums; }
   .big small { font-size:.43em; letter-spacing:0; margin-left:.04em; }
@@ -60,6 +62,10 @@
   .meta { color:var(--mut); font-size:.8rem; text-align:center; margin:22px 0 4px; letter-spacing:.04em; }
   details.meta summary { cursor:pointer; list-style:none; }
   details.meta ul { text-align:left; margin:8px 0 0; padding-left:18px; }
+  .live { margin-top:10px; text-align:left; }
+  .live input { width:100%; padding:10px; margin-bottom:8px; background:#000; color:#fff; border:1px solid var(--line);
+                border-radius:6px; font:inherit; font-size:16px; }
+  .live p { margin:8px 0 0; }
   .link { background:none; border:0; padding:0; font:inherit; color:var(--mut); text-decoration:underline; }
 </style>
 </head>
@@ -70,6 +76,7 @@
     <div class="big" id="big">…</div>
     <div class="who" id="who"></div>
     <div class="stale" id="stale" hidden>RATES OLDER THAN 24H</div>
+    <div class="stale" id="scanmsg" hidden></div>
     <a class="go" id="go" hidden>Activate</a>
   </section>
 
@@ -77,6 +84,14 @@
   <div id="groups"></div>
 
   <details class="meta" id="issues" hidden><summary id="issues-sum"></summary><ul id="issues-list"></ul></details>
+  <details class="meta" id="live">
+    <summary id="live-sum"></summary>
+    <div class="live">
+      <input id="token" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="github_pat_…">
+      <button class="link" id="token-save">Enregistrer</button> · <button class="link" id="token-del">Effacer le jeton</button>
+      <p>Jeton GitHub « fine-grained » limité au dépôt cashback-hotels (Actions : lecture et écriture ; Contents : lecture). Il reste sur cet appareil.</p>
+    </div>
+  </details>
   <p class="meta"><button class="link" id="refresh">Actualiser</button></p>
 </main>
 <script src="app.js"></script>

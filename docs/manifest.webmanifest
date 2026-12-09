@@ -3,8 +3,8 @@
   "short_name": "Cashback",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#0e7490",
-  "theme_color": "#0e7490",
+  "background_color": "#2f2e2e",
+  "theme_color": "#2f2e2e",
   "lang": "fr",
   "icons": [
     {"src": "icon-180.png", "sizes": "180x180", "type": "image/png"},
