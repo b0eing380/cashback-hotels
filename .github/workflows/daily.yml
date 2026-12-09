@@ -3,10 +3,21 @@ name: Relevé quotidien des taux
 on:
   schedule:
     - cron: "0 14 * * *"   # 14:00 UTC = 15:00 (hiver) / 16:00 (été) à Paris ; GitHub peut retarder de quelques minutes
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      source:
+        description: "Origine du lancement (« app » = ouverture de l'application, sans notification)"
+        required: false
+        default: "manuel"
+        type: string
 
 permissions:
   contents: write
+
+# Un seul relevé à la fois (relevé quotidien et ouvertures de l'app ne se télescopent pas).
+concurrency:
+  group: releve-taux
+  cancel-in-progress: false
 
 jobs:
   scrape:
@@ -25,9 +36,11 @@ jobs:
           git config user.name "cashback-bot"
           git config user.email "cashback-bot@users.noreply.github.com"
           git add docs/rates.json
-          git diff --cached --quiet || git commit -m "Taux du $(date -u +%F)"
+          git diff --cached --quiet || git commit -m "Taux du $(date -u '+%F %H:%MZ')"
+          git pull --rebase
           git push
       - name: Notification ntfy
+        if: ${{ inputs.source != 'app' }}   # pas de notification à chaque ouverture de l'app
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: |
