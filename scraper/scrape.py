@@ -2,7 +2,10 @@
 """Relève les taux de cashback hôtels et écrit docs/rates.json (stdlib uniquement)."""
 import html
 import json
+import os
 import re
+import subprocess
+import sys
 import urllib.request
 from datetime import datetime
 from pathlib import Path
@@ -69,6 +72,46 @@ def fetch(url: str) -> str:
         return r.read().decode(charset, errors="replace")
 
 
+_PW_READY = False
+
+
+def ensure_playwright():
+    """Installe Playwright et Chromium si nécessaire (une seule fois par exécution)."""
+    global _PW_READY
+    if _PW_READY:
+        return
+    try:
+        import playwright  # noqa: F401
+    except ImportError:
+        subprocess.run([sys.executable, "-m", "pip", "install", "--quiet", "playwright"], check=True)
+    if not os.environ.get("CHROME_PATH"):
+        r = subprocess.run([sys.executable, "-m", "playwright", "install", "--with-deps", "chromium"])
+        if r.returncode != 0:  # pas de sudo / apt : on tente sans les dépendances système
+            subprocess.run([sys.executable, "-m", "playwright", "install", "chromium"], check=True)
+    _PW_READY = True
+
+
+def fetch_browser(url: str) -> str:
+    """Charge la page dans un vrai Chromium sans interface et retourne le texte affiché."""
+    ensure_playwright()
+    from playwright.sync_api import sync_playwright
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch(headless=True, executable_path=os.environ.get("CHROME_PATH") or None)
+        try:
+            ctx = browser.new_context(
+                locale="fr-FR", timezone_id="Europe/Paris", viewport={"width": 1366, "height": 900},
+                user_agent=("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+                            "(KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36"))
+            page = ctx.new_page()
+            resp = page.goto(url, wait_until="domcontentloaded", timeout=45000)
+            if resp is not None and resp.status >= 400:
+                raise RuntimeError(f"HTTP {resp.status} (navigateur)")
+            page.wait_for_timeout(3000)  # laisse le temps au contenu dynamique de s'afficher
+            return re.sub(r"\s+", " ", page.inner_text("body")).strip()
+        finally:
+            browser.close()
+
+
 def fmt(x: float) -> str:
     return (f"{x:g}").replace(".", ",")
 
@@ -112,11 +155,14 @@ def main():
             row["error"] = "URL non renseignée dans sources.json"
         else:
             try:
-                parsed = parse_rate(page_text(fetch(s["url"])), s.get("rate_regex"))
+                text = fetch_browser(s["url"]) if s.get("browser") else page_text(fetch(s["url"]))
+                parsed = parse_rate(text, s.get("rate_regex"))
                 if parsed is None:
                     row["error"] = "Aucun taux reconnu dans la page"
                 else:
                     row.update(parsed)
+                    # Taux affiché = maximum d'une grille par marque : on l'indique comme « jusqu'à ».
+                    row["upto"] = row["upto"] or bool(s.get("upto"))
             except Exception as e:  # réseau, 403 anti-bot, etc. : on le consigne, on n'invente rien
                 row["error"] = f"{type(e).__name__}: {e}"
         rows.append(row)

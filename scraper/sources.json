@@ -14,12 +14,14 @@
     {
       "site": "iGraal",
       "merchant": "accor",
-      "url": "https://fr.igraal.com/codes-promo/accorhotels-com/code-preferentiel"
+      "url": "https://fr.igraal.com/codes-promo/accorhotels-com/code-preferentiel",
+      "upto": true
     },
     {
       "site": "iGraal",
       "merchant": "accor-be",
-      "url": "https://fr.igraal.com/codes-promo/accor-belgique"
+      "url": "https://fr.igraal.com/codes-promo/accor-belgique",
+      "upto": true
     },
     {
       "site": "iGraal",
@@ -36,13 +38,15 @@
       "site": "Widilo",
       "merchant": "accor",
       "url": "https://www.widilo.fr/code-promo/all-accor-live-limitless",
-      "rate_regex": "(\\d+(?:[.,]\\d+)?)\\s*%\\s*rembours\\w*\\s+sur\\s+votre\\s+achat"
+      "rate_regex": "(\\d+(?:[.,]\\d+)?)\\s*%\\s*rembours\\w*\\s+sur\\s+votre\\s+achat",
+      "upto": true
     },
     {
       "site": "Widilo",
       "merchant": "accor-be",
       "url": null,
-      "rate_regex": "(\\d+(?:[.,]\\d+)?)\\s*%\\s*rembours\\w*\\s+sur\\s+votre\\s+achat"
+      "rate_regex": "(\\d+(?:[.,]\\d+)?)\\s*%\\s*rembours\\w*\\s+sur\\s+votre\\s+achat",
+      "upto": true
     },
     {
       "site": "Widilo",
@@ -53,22 +57,34 @@
     {
       "site": "Poulpeo",
       "merchant": "hotels-com",
-      "url": "https://www.poulpeo.com/reductions-hotels-com.htm"
+      "url": "https://www.poulpeo.com/reductions-hotels-com.htm",
+      "browser": true,
+      "upto": true,
+      "rate_regex": "jusqu['’]à\\s*(\\d+(?:[.,]\\d+)?)\\s*%\\s*rembours\\w*\\s+sur\\s+vos\\s+achats"
     },
     {
       "site": "Poulpeo",
       "merchant": "accor",
-      "url": "https://www.poulpeo.com/reductions-accorhotels.htm"
+      "url": "https://www.poulpeo.com/reductions-accorhotels.htm",
+      "browser": true,
+      "upto": true,
+      "rate_regex": "jusqu['’]à\\s*(\\d+(?:[.,]\\d+)?)\\s*%\\s*rembours\\w*\\s+sur\\s+vos\\s+achats"
     },
     {
       "site": "Poulpeo",
       "merchant": "accor-be",
-      "url": "https://www.poulpeo.com/reductions-all-accor-live-limitless-belgique.htm"
+      "url": "https://www.poulpeo.com/reductions-all-accor-live-limitless-belgique.htm",
+      "browser": true,
+      "upto": true,
+      "rate_regex": "jusqu['’]à\\s*(\\d+(?:[.,]\\d+)?)\\s*%\\s*rembours\\w*\\s+sur\\s+vos\\s+achats"
     },
     {
       "site": "Poulpeo",
       "merchant": "marriott",
-      "url": "https://www.poulpeo.com/reductions-marriott.htm"
+      "url": "https://www.poulpeo.com/reductions-marriott.htm",
+      "browser": true,
+      "upto": true,
+      "rate_regex": "jusqu['’]à\\s*(\\d+(?:[.,]\\d+)?)\\s*%\\s*rembours\\w*\\s+sur\\s+vos\\s+achats"
     }
   ]
 }
