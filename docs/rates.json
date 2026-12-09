@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09T17:51+01:00",
+  "updated": "2026-12-09T18:51+01:00",
   "merchants": {
     "hotels-com": "Hotels.com",
     "accor": "Accor",
@@ -35,7 +35,7 @@
       "merchant": "accor",
       "url": "https://fr.igraal.com/codes-promo/accorhotels-com/code-preferentiel",
       "rate": 4.0,
-      "upto": false,
+      "upto": true,
       "ambiguous": true,
       "candidates": [
         4.0,
@@ -57,7 +57,7 @@
       "merchant": "accor-be",
       "url": "https://fr.igraal.com/codes-promo/accor-belgique",
       "rate": 3.5,
-      "upto": false,
+      "upto": true,
       "ambiguous": true,
       "candidates": [
         3.5,
@@ -107,7 +107,7 @@
       "merchant": "accor",
       "url": "https://www.widilo.fr/code-promo/all-accor-live-limitless",
       "rate": 5.0,
-      "upto": false,
+      "upto": true,
       "ambiguous": false,
       "candidates": [
         5.0
@@ -146,7 +146,7 @@
       "upto": false,
       "ambiguous": false,
       "candidates": [],
-      "error": "HTTPError: HTTP Error 403: Forbidden"
+      "error": "RuntimeError: HTTP 403 (navigateur)"
     },
     {
       "site": "Poulpeo",
@@ -156,7 +156,7 @@
       "upto": false,
       "ambiguous": false,
       "candidates": [],
-      "error": "HTTPError: HTTP Error 403: Forbidden"
+      "error": "RuntimeError: HTTP 403 (navigateur)"
     },
     {
       "site": "Poulpeo",
@@ -166,7 +166,7 @@
       "upto": false,
       "ambiguous": false,
       "candidates": [],
-      "error": "HTTPError: HTTP Error 403: Forbidden"
+      "error": "RuntimeError: HTTP 403 (navigateur)"
     },
     {
       "site": "Poulpeo",
@@ -176,11 +176,11 @@
       "upto": false,
       "ambiguous": false,
       "candidates": [],
-      "error": "HTTPError: HTTP Error 403: Forbidden"
+      "error": "RuntimeError: HTTP 403 (navigateur)"
     }
   ],
   "recommendation": {
-    "message": "Ce soir, il faudrait choisir un hôtel sur Accor : le cashback Widilo de 5 % est le plus intéressant aujourd'hui. Ensuite : Hotels.com Widilo 4,5 %, Accor iGraal 4 %. (5 source(s) non relevée(s).)",
+    "message": "Ce soir, il faudrait choisir un hôtel sur Accor : le cashback Widilo de 5 % est le plus intéressant aujourd'hui (taux « jusqu'à », non garanti). Ensuite : Hotels.com Widilo 4,5 %, Hotels.com iGraal 4 %. (5 source(s) non relevée(s).)",
     "best": {
       "merchant": "accor",
       "site": "Widilo",
@@ -191,7 +191,7 @@
         "merchant": "accor",
         "site": "Widilo",
         "rate": 5.0,
-        "upto": false
+        "upto": true
       },
       {
         "merchant": "hotels-com",
@@ -200,22 +200,22 @@
         "upto": false
       },
       {
-        "merchant": "accor",
-        "site": "iGraal",
-        "rate": 4.0,
-        "upto": false
-      },
-      {
         "merchant": "hotels-com",
         "site": "iGraal",
         "rate": 4.0,
         "upto": false
       },
       {
+        "merchant": "accor",
+        "site": "iGraal",
+        "rate": 4.0,
+        "upto": true
+      },
+      {
         "merchant": "accor-be",
         "site": "iGraal",
         "rate": 3.5,
-        "upto": false
+        "upto": true
       },
       {
         "merchant": "marriott",
