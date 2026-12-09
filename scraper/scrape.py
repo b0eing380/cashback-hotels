@@ -1,0 +1,125 @@
+#!/usr/bin/env python3
+"""Relève les taux de cashback hôtels et écrit docs/rates.json (stdlib uniquement)."""
+import html
+import json
+import re
+import urllib.request
+from datetime import datetime
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+ROOT = Path(__file__).resolve().parent.parent
+SOURCES = ROOT / "scraper" / "sources.json"
+OUT = ROOT / "docs" / "rates.json"
+
+UA = ("Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 "
+      "(KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1")
+
+# « 4 % de cashback », « Jusqu'à 4 % cashback », « 6%remboursés sur votre achat »
+RATE_RE = re.compile(r"(jusqu['’]à\s*)?(\d+(?:[.,]\d+)?)\s*%\s*(?:de\s+)?(?:cashback|rembours)", re.I)
+# Blocs publicitaires d'AUTRES marchands affichés sur la même page (ex. « BOOST DU JOUR »).
+SKIP_CONTEXT_RE = re.compile(r"boost du jour|sponsoris", re.I)
+
+
+def page_text(raw_html: str) -> str:
+    t = re.sub(r"(?is)<(script|style|noscript).*?</\1>", " ", raw_html)
+    t = re.sub(r"(?s)<[^>]+>", " ", t)
+    return re.sub(r"\s+", " ", html.unescape(t)).strip()
+
+
+def parse_rate(text: str):
+    """Retourne None ou {rate, upto, candidates}. rate = premier taux hors blocs sponsorisés."""
+    cands = []
+    prev_end = 0
+    for m in RATE_RE.finditer(text):
+        # Contexte = texte entre le taux précédent et celui-ci (60 car. max) : un marqueur
+        # « sponsorisé » ne doit pas contaminer le taux suivant.
+        context = text[max(prev_end, m.start() - 60):m.start()]
+        prev_end = m.end()
+        if SKIP_CONTEXT_RE.search(context):
+            continue
+        cands.append({"rate": float(m.group(2).replace(",", ".")), "upto": bool(m.group(1))})
+    if not cands:
+        return None
+    first = cands[0]
+    return {
+        "rate": first["rate"],
+        "upto": first["upto"],
+        "candidates": [c["rate"] for c in cands],
+        "ambiguous": len({c["rate"] for c in cands}) > 1,
+    }
+
+
+def fetch(url: str) -> str:
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "fr-FR,fr;q=0.9"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        charset = r.headers.get_content_charset() or "utf-8"
+        return r.read().decode(charset, errors="replace")
+
+
+def fmt(x: float) -> str:
+    return (f"{x:g}").replace(".", ",")
+
+
+def recommend(rows, merchants):
+    ok = [r for r in rows if r.get("rate") is not None]
+    missing = [f"{merchants[r['merchant']]} / {r['site']}" for r in rows if r.get("rate") is None]
+    if not ok:
+        return {"message": "Aucun taux relevé aujourd'hui : consulte les sites directement.",
+                "best": None, "ranking": [], "missing": missing}
+    # Taux le plus haut ; à égalité, un taux exact passe avant un « jusqu'à ».
+    ranking = sorted(ok, key=lambda r: (-r["rate"], r["upto"], merchants[r["merchant"]], r["site"]))
+    best = ranking[0]
+    name = merchants[best["merchant"]]
+    msg = (f"Ce soir, il faudrait choisir un hôtel sur {name} : le cashback {best['site']} de "
+           f"{fmt(best['rate'])} % est le plus intéressant aujourd'hui")
+    msg += " (taux « jusqu'à », non garanti)." if best["upto"] else "."
+    ties = [r for r in ranking[1:] if r["rate"] == best["rate"] and r["upto"] == best["upto"]]
+    if ties:
+        msg += " Égalité avec : " + ", ".join(f"{merchants[r['merchant']]} ({r['site']})" for r in ties) + "."
+    others = [r for r in ranking[1:] if r not in ties][:2]
+    if others:
+        msg += " Ensuite : " + ", ".join(
+            f"{merchants[r['merchant']]} {r['site']} {fmt(r['rate'])} %" for r in others) + "."
+    if missing:
+        msg += f" ({len(missing)} source(s) non relevée(s).)"
+    return {"message": msg, "best": {"merchant": best["merchant"], "site": best["site"], "rate": best["rate"]},
+            "ranking": [{"merchant": r["merchant"], "site": r["site"], "rate": r["rate"], "upto": r["upto"]}
+                        for r in ranking],
+            "missing": missing}
+
+
+def main():
+    cfg = json.loads(SOURCES.read_text(encoding="utf-8"))
+    merchants = cfg["merchants"]
+    rows = []
+    for s in cfg["sources"]:
+        row = {"site": s["site"], "merchant": s["merchant"], "url": s["url"],
+               "rate": None, "upto": False, "ambiguous": False, "candidates": [], "error": None}
+        if not s["url"]:
+            row["error"] = "URL non renseignée dans sources.json"
+        else:
+            try:
+                parsed = parse_rate(page_text(fetch(s["url"])))
+                if parsed is None:
+                    row["error"] = "Aucun taux reconnu dans la page"
+                else:
+                    row.update(parsed)
+            except Exception as e:  # réseau, 403 anti-bot, etc. : on le consigne, on n'invente rien
+                row["error"] = f"{type(e).__name__}: {e}"
+        rows.append(row)
+        print(f"{s['site']:8} {s['merchant']:11} rate={row['rate']} error={row['error']}")
+
+    out = {
+        "updated": datetime.now(ZoneInfo("Europe/Paris")).isoformat(timespec="minutes"),
+        "merchants": merchants,
+        "rows": rows,
+        "recommendation": recommend(rows, merchants),
+    }
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    OUT.write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(out["recommendation"]["message"])
+
+
+if __name__ == "__main__":
+    main()
