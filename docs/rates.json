@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09T17:28+01:00",
+  "updated": "2026-12-09T17:51+01:00",
   "merchants": {
     "hotels-com": "Hotels.com",
     "accor": "Accor",
@@ -27,7 +27,8 @@
         3.0,
         4.0
       ],
-      "error": null
+      "error": null,
+      "context": "Code promo Hotels.com + 4 % Cashback | décembre 2026 Fortuneo - Co"
     },
     {
       "site": "iGraal",
@@ -48,17 +49,25 @@
         3.0,
         4.0
       ],
-      "error": null
+      "error": null,
+      "context": "Code promo Accor Hotel + 4 % Cashback | décembre 2026 Fortuneo - Co"
     },
     {
       "site": "iGraal",
       "merchant": "accor-be",
-      "url": null,
-      "rate": null,
+      "url": "https://fr.igraal.com/codes-promo/accor-belgique",
+      "rate": 3.5,
       "upto": false,
-      "ambiguous": false,
-      "candidates": [],
-      "error": "URL non renseignée dans sources.json"
+      "ambiguous": true,
+      "candidates": [
+        3.5,
+        3.5,
+        3.5,
+        3.0,
+        3.5
+      ],
+      "error": null,
+      "context": "Code promo Accor Belgique + 3,5 % Cashback | décembre 2026 Fortuneo - Co"
     },
     {
       "site": "iGraal",
@@ -77,33 +86,34 @@
         3.0,
         1.7
       ],
-      "error": null
+      "error": null,
+      "context": "Code promo Marriott + 1,7 % Cashback | décembre 2026 Fortuneo - Co"
     },
     {
       "site": "Widilo",
       "merchant": "hotels-com",
       "url": "https://www.widilo.fr/code-promo/hotels-com",
-      "rate": 40.0,
-      "upto": true,
-      "ambiguous": true,
+      "rate": 4.5,
+      "upto": false,
+      "ambiguous": false,
       "candidates": [
-        40.0,
         4.5
       ],
-      "error": null
+      "error": null,
+      "context": "élection Widilo Cashback Hotels.com Jusqu'à 2,25% 4,5% remboursés sur votre achat +5€ offerts à l'inscription J"
     },
     {
       "site": "Widilo",
       "merchant": "accor",
       "url": "https://www.widilo.fr/code-promo/all-accor-live-limitless",
-      "rate": 40.0,
-      "upto": true,
-      "ambiguous": true,
+      "rate": 5.0,
+      "upto": false,
+      "ambiguous": false,
       "candidates": [
-        40.0,
         5.0
       ],
-      "error": null
+      "error": null,
+      "context": "ection Widilo Cashback ALL - Accor Live Limitless 5% remboursés sur votre achat +5€ offerts à l'inscription J"
     },
     {
       "site": "Widilo",
@@ -119,14 +129,14 @@
       "site": "Widilo",
       "merchant": "marriott",
       "url": "https://www.widilo.fr/code-promo/marriott-international",
-      "rate": 40.0,
-      "upto": true,
-      "ambiguous": true,
+      "rate": 1.0,
+      "upto": false,
+      "ambiguous": false,
       "candidates": [
-        40.0,
         1.0
       ],
-      "error": null
+      "error": null,
+      "context": " l'Avent Widilo ! Cashback Marriott International 1% remboursés sur votre achat +5€ offerts à l'inscription J"
     },
     {
       "site": "Poulpeo",
@@ -170,30 +180,24 @@
     }
   ],
   "recommendation": {
-    "message": "Ce soir, il faudrait choisir un hôtel sur Accor : le cashback Widilo de 40 % est le plus intéressant aujourd'hui (taux « jusqu'à », non garanti). Égalité avec : Hotels.com (Widilo), Marriott (Widilo). Ensuite : Accor iGraal 4 %, Hotels.com iGraal 4 %. (6 source(s) non relevée(s).)",
+    "message": "Ce soir, il faudrait choisir un hôtel sur Accor : le cashback Widilo de 5 % est le plus intéressant aujourd'hui. Ensuite : Hotels.com Widilo 4,5 %, Accor iGraal 4 %. (5 source(s) non relevée(s).)",
     "best": {
       "merchant": "accor",
       "site": "Widilo",
-      "rate": 40.0
+      "rate": 5.0
     },
     "ranking": [
       {
         "merchant": "accor",
         "site": "Widilo",
-        "rate": 40.0,
-        "upto": true
+        "rate": 5.0,
+        "upto": false
       },
       {
         "merchant": "hotels-com",
         "site": "Widilo",
-        "rate": 40.0,
-        "upto": true
-      },
-      {
-        "merchant": "marriott",
-        "site": "Widilo",
-        "rate": 40.0,
-        "upto": true
+        "rate": 4.5,
+        "upto": false
       },
       {
         "merchant": "accor",
@@ -205,6 +209,12 @@
         "merchant": "hotels-com",
         "site": "iGraal",
         "rate": 4.0,
+        "upto": false
+      },
+      {
+        "merchant": "accor-be",
+        "site": "iGraal",
+        "rate": 3.5,
         "upto": false
       },
       {
@@ -212,10 +222,15 @@
         "site": "iGraal",
         "rate": 1.7,
         "upto": false
+      },
+      {
+        "merchant": "marriott",
+        "site": "Widilo",
+        "rate": 1.0,
+        "upto": false
       }
     ],
     "missing": [
-      "Accor Belgique / iGraal",
       "Accor Belgique / Widilo",
       "Hotels.com / Poulpeo",
       "Accor / Poulpeo",
