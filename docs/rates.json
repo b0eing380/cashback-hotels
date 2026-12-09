@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09T18:51+01:00",
+  "updated": "2026-12-09T19:22+01:00",
   "merchants": {
     "hotels-com": "Hotels.com",
     "accor": "Accor",
@@ -11,6 +11,7 @@
       "site": "iGraal",
       "merchant": "hotels-com",
       "url": "https://fr.igraal.com/codes-promo/hotels-com/bon-de-reduction",
+      "app_url": null,
       "rate": 4.0,
       "upto": false,
       "ambiguous": true,
@@ -34,6 +35,7 @@
       "site": "iGraal",
       "merchant": "accor",
       "url": "https://fr.igraal.com/codes-promo/accorhotels-com/code-preferentiel",
+      "app_url": null,
       "rate": 4.0,
       "upto": true,
       "ambiguous": true,
@@ -56,6 +58,7 @@
       "site": "iGraal",
       "merchant": "accor-be",
       "url": "https://fr.igraal.com/codes-promo/accor-belgique",
+      "app_url": null,
       "rate": 3.5,
       "upto": true,
       "ambiguous": true,
@@ -73,6 +76,7 @@
       "site": "iGraal",
       "merchant": "marriott",
       "url": "https://fr.igraal.com/codes-promo/marriott",
+      "app_url": null,
       "rate": 1.7,
       "upto": false,
       "ambiguous": true,
@@ -93,6 +97,7 @@
       "site": "Widilo",
       "merchant": "hotels-com",
       "url": "https://www.widilo.fr/code-promo/hotels-com",
+      "app_url": null,
       "rate": 4.5,
       "upto": false,
       "ambiguous": false,
@@ -106,6 +111,7 @@
       "site": "Widilo",
       "merchant": "accor",
       "url": "https://www.widilo.fr/code-promo/all-accor-live-limitless",
+      "app_url": null,
       "rate": 5.0,
       "upto": true,
       "ambiguous": false,
@@ -117,18 +123,9 @@
     },
     {
       "site": "Widilo",
-      "merchant": "accor-be",
-      "url": null,
-      "rate": null,
-      "upto": false,
-      "ambiguous": false,
-      "candidates": [],
-      "error": "URL non renseignée dans sources.json"
-    },
-    {
-      "site": "Widilo",
       "merchant": "marriott",
       "url": "https://www.widilo.fr/code-promo/marriott-international",
+      "app_url": null,
       "rate": 1.0,
       "upto": false,
       "ambiguous": false,
@@ -137,50 +134,10 @@
       ],
       "error": null,
       "context": " l'Avent Widilo ! Cashback Marriott International 1% remboursés sur votre achat +5€ offerts à l'inscription J"
-    },
-    {
-      "site": "Poulpeo",
-      "merchant": "hotels-com",
-      "url": "https://www.poulpeo.com/reductions-hotels-com.htm",
-      "rate": null,
-      "upto": false,
-      "ambiguous": false,
-      "candidates": [],
-      "error": "RuntimeError: HTTP 403 (navigateur)"
-    },
-    {
-      "site": "Poulpeo",
-      "merchant": "accor",
-      "url": "https://www.poulpeo.com/reductions-accorhotels.htm",
-      "rate": null,
-      "upto": false,
-      "ambiguous": false,
-      "candidates": [],
-      "error": "RuntimeError: HTTP 403 (navigateur)"
-    },
-    {
-      "site": "Poulpeo",
-      "merchant": "accor-be",
-      "url": "https://www.poulpeo.com/reductions-all-accor-live-limitless-belgique.htm",
-      "rate": null,
-      "upto": false,
-      "ambiguous": false,
-      "candidates": [],
-      "error": "RuntimeError: HTTP 403 (navigateur)"
-    },
-    {
-      "site": "Poulpeo",
-      "merchant": "marriott",
-      "url": "https://www.poulpeo.com/reductions-marriott.htm",
-      "rate": null,
-      "upto": false,
-      "ambiguous": false,
-      "candidates": [],
-      "error": "RuntimeError: HTTP 403 (navigateur)"
     }
   ],
   "recommendation": {
-    "message": "Ce soir, il faudrait choisir un hôtel sur Accor : le cashback Widilo de 5 % est le plus intéressant aujourd'hui (taux « jusqu'à », non garanti). Ensuite : Hotels.com Widilo 4,5 %, Hotels.com iGraal 4 %. (5 source(s) non relevée(s).)",
+    "message": "Ce soir, il faudrait choisir un hôtel sur Accor : le cashback Widilo de 5 % est le plus intéressant aujourd'hui. Ensuite : Hotels.com Widilo 4,5 %, Hotels.com iGraal 4 %.",
     "best": {
       "merchant": "accor",
       "site": "Widilo",
@@ -230,12 +187,6 @@
         "upto": false
       }
     ],
-    "missing": [
-      "Accor Belgique / Widilo",
-      "Hotels.com / Poulpeo",
-      "Accor / Poulpeo",
-      "Accor Belgique / Poulpeo",
-      "Marriott / Poulpeo"
-    ]
+    "missing": []
   }
 }
