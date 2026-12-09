@@ -1,0 +1,50 @@
+name: Relevé quotidien des taux
+
+on:
+  schedule:
+    - cron: "0 14 * * *"   # 14:00 UTC = 15:00 (hiver) / 16:00 (été) à Paris ; GitHub peut retarder de quelques minutes
+  workflow_dispatch:
+    inputs:
+      source:
+        description: "Origine du lancement (« app » = ouverture de l'application, sans notification)"
+        required: false
+        default: "manuel"
+        type: string
+
+permissions:
+  contents: write
+
+# Un seul relevé à la fois (relevé quotidien et ouvertures de l'app ne se télescopent pas).
+concurrency:
+  group: releve-taux
+  cancel-in-progress: false
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Tests
+        run: python -I scraper/test_scrape.py
+      - name: Relevé des taux
+        run: python scraper/scrape.py
+      - name: Publier rates.json
+        run: |
+          git config user.name "cashback-bot"
+          git config user.email "cashback-bot@users.noreply.github.com"
+          git add docs/rates.json
+          git diff --cached --quiet || git commit -m "Taux du $(date -u '+%F %H:%MZ')"
+          git pull --rebase
+          git push
+      - name: Notification ntfy
+        if: ${{ inputs.source != 'app' }}   # pas de notification à chaque ouverture de l'app
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: |
+          if [ -n "$NTFY_TOPIC" ]; then
+            jq -r '.recommendation.message' docs/rates.json | \
+              curl -sS -H "Title: Cashback hôtels du jour" -H "Tags: hotel" --data-binary @- "https://ntfy.sh/$NTFY_TOPIC"
+          fi

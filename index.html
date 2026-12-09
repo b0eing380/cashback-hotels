@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cashback hôtels</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Cashback">
+<meta name="theme-color" content="#000000">
+<style>
+  :root { color-scheme: dark; --cy:#00e5ff; --gr:#00ff66; --am:#ffb300; --mut:#7d8a8f; --line:#1d2a2e; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:#000; color:#fff;
+         font:15px/1.4 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+         padding: max(16px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom)); }
+  main { max-width: 520px; margin: 0 auto; }
+  .panel { border:1px solid var(--line); border-radius:12px; padding:16px; }
+
+  .top { display:flex; justify-content:space-between; font-size:.8rem; letter-spacing:.1em; color:var(--cy); }
+  .top .upd.old { color:var(--am); }
+  .top .upd.scan { color:var(--cy); animation: pulse 1s step-end infinite; }
+  @keyframes pulse { 50% { opacity:.35; } }
+  .big { margin-top:14px; text-align:center; font-size:clamp(96px, 32vw, 150px); font-weight:500; line-height:1;
+         letter-spacing:-.04em; font-variant-numeric: tabular-nums; }
+  .big small { font-size:.43em; letter-spacing:0; margin-left:.04em; }
+  .who { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:8px 10px; margin-top:12px;
+         font-size:1.05rem; letter-spacing:.08em; text-transform:uppercase; }
+  .who .via { color:var(--mut); }
+  .who .site { color:var(--cy); }
+  .stale { margin-top:12px; text-align:center; color:var(--am); font-size:.85rem; letter-spacing:.08em; }
+  .stale[hidden] { display:none; }
+
+  /* Bouton ACTIVATE : cyan, clignote en inversant texte et fond */
+  .go { display:block; width:62%; min-width:180px; margin:20px auto 0; padding:14px 0; text-align:center;
+        border:2px solid var(--cy); border-radius:4px; font:700 1.15rem/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        letter-spacing:.14em; text-transform:uppercase; text-decoration:none; background:var(--cy); color:#000;
+        animation: blink 1.2s step-end infinite; }
+  .go[hidden] { display:none; }
+  @keyframes blink {
+    0%, 49.99% { background:var(--cy); color:#000; }
+    50%, 100%  { background:#000;      color:var(--cy); }
+  }
+
+  /* Logos */
+  .logo { width:30px; height:30px; border-radius:8px; background:#fff; flex:none; overflow:hidden;
+          display:inline-flex; align-items:center; justify-content:center; font-weight:700; color:#000; }
+  .logo img { width:100%; height:100%; object-fit:contain; padding:3px; }
+  .logo.sm { width:24px; height:24px; border-radius:6px; font-size:.75rem; }
+
+  /* Groupes */
+  h2 { font-size:.8rem; letter-spacing:.1em; color:var(--cy); margin:24px 2px 10px; font-weight:400; }
+  .group { border:1px solid var(--line); border-radius:12px; padding:4px 14px; margin-bottom:10px; }
+  .ghead { display:flex; align-items:center; gap:12px; padding:12px 0 8px; text-transform:uppercase; letter-spacing:.06em; }
+  .row { display:flex; align-items:center; gap:12px; padding:10px 0; border-top:1px solid var(--line); text-transform:uppercase; letter-spacing:.06em; }
+  .row .rate { margin-left:auto; font-size:1.3rem; color:var(--gr); font-variant-numeric: tabular-nums; }
+  .row.best .name, .row.best .rate { color:var(--cy); }
+  .none { color:var(--mut); padding:4px 0 12px; font-size:.9rem; }
+
+  .meta { color:var(--mut); font-size:.8rem; text-align:center; margin:22px 0 4px; letter-spacing:.04em; }
+  details.meta summary { cursor:pointer; list-style:none; }
+  details.meta ul { text-align:left; margin:8px 0 0; padding-left:18px; }
+  .live { margin-top:10px; text-align:left; }
+  .live input { width:100%; padding:10px; margin-bottom:8px; background:#000; color:#fff; border:1px solid var(--line);
+                border-radius:6px; font:inherit; font-size:16px; }
+  .live p { margin:8px 0 0; }
+  .link { background:none; border:0; padding:0; font:inherit; color:var(--mut); text-decoration:underline; }
+</style>
+</head>
+<body>
+<main>
+  <section class="panel" aria-live="polite">
+    <div class="top"><span>BEST CASHBACK</span><span class="upd" id="upd"></span></div>
+    <div class="big" id="big">…</div>
+    <div class="who" id="who"></div>
+    <div class="stale" id="stale" hidden>RATES OLDER THAN 24H</div>
+    <div class="stale" id="scanmsg" hidden></div>
+    <a class="go" id="go" hidden>Activate</a>
+  </section>
+
+  <h2>HOTEL GROUPS</h2>
+  <div id="groups"></div>
+
+  <details class="meta" id="issues" hidden><summary id="issues-sum"></summary><ul id="issues-list"></ul></details>
+  <details class="meta" id="live">
+    <summary id="live-sum"></summary>
+    <div class="live">
+      <input id="token" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="github_pat_…">
+      <button class="link" id="token-save">Enregistrer</button> · <button class="link" id="token-del">Effacer le jeton</button>
+      <p>Jeton GitHub « fine-grained » limité au dépôt cashback-hotels (Actions : lecture et écriture ; Contents : lecture). Il reste sur cet appareil.</p>
+    </div>
+  </details>
+  <p class="meta"><button class="link" id="refresh">Actualiser</button></p>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
