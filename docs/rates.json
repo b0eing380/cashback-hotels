@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-10T07:09+01:00",
+  "updated": "2026-12-10T08:57+01:00",
   "merchants": {
     "hotels-com": "Hotels.com",
     "accor": "Accor",
@@ -82,16 +82,16 @@
       "ambiguous": true,
       "candidates": [
         1.7,
+        10.0,
         1.7,
         1.7,
         1.7,
         1.7,
         1.7,
-        3.0,
         1.7
       ],
       "error": null,
-      "context": "Code promo Marriott + 1,7 % Cashback | décembre 2026 Fortuneo - Co"
+      "context": "Code promo Marriott + 1,7 % Cashback | décembre 2026 Whirlpool 10 "
     },
     {
       "site": "Widilo",
