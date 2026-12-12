@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11T21:59+01:00",
+  "updated": "2026-12-12T09:35+01:00",
   "merchants": {
     "hotels-com": "Hotels.com",
     "accor": "Accor",
@@ -17,6 +17,7 @@
       "ambiguous": true,
       "candidates": [
         4.0,
+        100.0,
         4.0,
         4.0,
         4.0,
@@ -29,7 +30,7 @@
         4.0
       ],
       "error": null,
-      "context": "Code promo Hotels.com + 4 % Cashback | décembre 2026 Santevet 100 "
+      "context": "Code promo Hotels.com + 4 % Cashback | décembre 2026 Surfshark 100"
     },
     {
       "site": "iGraal",
@@ -41,6 +42,7 @@
       "ambiguous": true,
       "candidates": [
         4.0,
+        100.0,
         4.0,
         4.0,
         4.0,
@@ -52,7 +54,7 @@
         4.0
       ],
       "error": null,
-      "context": "Code promo Accor Hotel + 4 % Cashback | décembre 2026 Santevet 100 "
+      "context": "Code promo Accor Hotel + 4 % Cashback | décembre 2026 Surfshark 100"
     },
     {
       "site": "iGraal",
