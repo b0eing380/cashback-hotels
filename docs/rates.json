@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-13T15:57+01:00",
+  "updated": "2026-12-13T17:39+01:00",
   "merchants": {
     "hotels-com": "Hotels.com",
     "accor": "Accor",
@@ -17,20 +17,20 @@
       "ambiguous": true,
       "candidates": [
         4.0,
+        13.0,
+        4.0,
+        4.0,
+        4.0,
+        4.0,
+        4.0,
+        4.0,
+        4.0,
+        10.0,
         100.0,
-        4.0,
-        4.0,
-        4.0,
-        4.0,
-        4.0,
-        4.0,
-        4.0,
-        10.0,
-        10.0,
         4.0
       ],
       "error": null,
-      "context": "Code promo Hotels.com + 4 % Cashback | décembre 2026 Surfshark 100"
+      "context": "Code promo Hotels.com + 4 % Cashback | décembre 2026 Electrolux 13"
     },
     {
       "site": "iGraal",
@@ -42,19 +42,19 @@
       "ambiguous": true,
       "candidates": [
         4.0,
+        13.0,
+        4.0,
+        4.0,
+        4.0,
+        4.0,
+        4.0,
+        4.0,
+        4.0,
         100.0,
-        4.0,
-        4.0,
-        4.0,
-        4.0,
-        4.0,
-        4.0,
-        4.0,
-        10.0,
         4.0
       ],
       "error": null,
-      "context": "Code promo Accor Hotel + 4 % Cashback | décembre 2026 Surfshark 100"
+      "context": "Code promo Accor Hotel + 4 % Cashback | décembre 2026 Electrolux 13"
     },
     {
       "site": "iGraal",
@@ -66,14 +66,14 @@
       "ambiguous": true,
       "candidates": [
         3.5,
+        13.0,
+        3.5,
+        3.5,
         100.0,
-        3.5,
-        3.5,
-        10.0,
         3.5
       ],
       "error": null,
-      "context": "Code promo Accor Belgique + 3,5 % Cashback | décembre 2026 Surfshark 100"
+      "context": "Code promo Accor Belgique + 3,5 % Cashback | décembre 2026 Electrolux 13"
     },
     {
       "site": "iGraal",
@@ -85,17 +85,17 @@
       "ambiguous": true,
       "candidates": [
         1.7,
+        13.0,
+        1.7,
+        1.7,
+        1.7,
+        1.7,
+        1.7,
         100.0,
-        1.7,
-        1.7,
-        1.7,
-        1.7,
-        1.7,
-        10.0,
         1.7
       ],
       "error": null,
-      "context": "Code promo Marriott + 1,7 % Cashback | décembre 2026 Surfshark 100"
+      "context": "Code promo Marriott + 1,7 % Cashback | décembre 2026 Electrolux 13"
     },
     {
       "site": "Widilo",
