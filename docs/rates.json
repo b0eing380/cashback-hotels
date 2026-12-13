@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-13T11:23+01:00",
+  "updated": "2026-12-13T15:57+01:00",
   "merchants": {
     "hotels-com": "Hotels.com",
     "accor": "Accor",
@@ -17,7 +17,7 @@
       "ambiguous": true,
       "candidates": [
         4.0,
-        13.0,
+        100.0,
         4.0,
         4.0,
         4.0,
@@ -26,11 +26,11 @@
         4.0,
         4.0,
         10.0,
-        100.0,
+        10.0,
         4.0
       ],
       "error": null,
-      "context": "Code promo Hotels.com + 4 % Cashback | décembre 2026 Electrolux 13"
+      "context": "Code promo Hotels.com + 4 % Cashback | décembre 2026 Surfshark 100"
     },
     {
       "site": "iGraal",
@@ -42,19 +42,19 @@
       "ambiguous": true,
       "candidates": [
         4.0,
-        13.0,
-        4.0,
-        4.0,
-        4.0,
-        4.0,
-        4.0,
-        4.0,
-        4.0,
         100.0,
+        4.0,
+        4.0,
+        4.0,
+        4.0,
+        4.0,
+        4.0,
+        4.0,
+        10.0,
         4.0
       ],
       "error": null,
-      "context": "Code promo Accor Hotel + 4 % Cashback | décembre 2026 Electrolux 13"
+      "context": "Code promo Accor Hotel + 4 % Cashback | décembre 2026 Surfshark 100"
     },
     {
       "site": "iGraal",
