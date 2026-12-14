@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-13T22:28+01:00",
+  "updated": "2026-12-14T13:24+01:00",
   "merchants": {
     "hotels-com": "Hotels.com",
     "accor": "Accor",
@@ -12,25 +12,24 @@
       "merchant": "hotels-com",
       "url": "https://fr.igraal.com/codes-promo/hotels-com/bon-de-reduction",
       "app_url": null,
-      "rate": 4.0,
+      "rate": 9.0,
       "upto": false,
       "ambiguous": true,
       "candidates": [
-        4.0,
+        9.0,
         13.0,
-        4.0,
-        4.0,
-        4.0,
-        4.0,
-        4.0,
-        4.0,
+        9.0,
+        9.0,
+        9.0,
+        9.0,
+        9.0,
+        9.0,
         4.0,
         10.0,
-        100.0,
-        4.0
+        9.0
       ],
       "error": null,
-      "context": "Code promo Hotels.com + 4 % Cashback | décembre 2026 Electrolux 13"
+      "context": "Code promo Hotels.com + 9 % Cashback | décembre 2026 Marionnaud 13"
     },
     {
       "site": "iGraal",
@@ -50,11 +49,11 @@
         4.0,
         4.0,
         4.0,
-        100.0,
+        4.0,
         4.0
       ],
       "error": null,
-      "context": "Code promo Accor Hotel + 4 % Cashback | décembre 2026 Electrolux 13"
+      "context": "Code promo Accor Hotel + 4 % Cashback | décembre 2026 Marionnaud 13"
     },
     {
       "site": "iGraal",
@@ -91,11 +90,10 @@
         1.7,
         1.7,
         1.7,
-        100.0,
         1.7
       ],
       "error": null,
-      "context": "Code promo Marriott + 1,7 % Cashback | décembre 2026 Electrolux 13"
+      "context": "Code promo Marriott + 1,7 % Cashback | décembre 2026 Marionnaud 13"
     },
     {
       "site": "Widilo",
@@ -141,13 +139,19 @@
     }
   ],
   "recommendation": {
-    "message": "Ce soir, il faudrait choisir un hôtel sur Accor : le cashback Widilo de 5 % est le plus intéressant aujourd'hui. Ensuite : Hotels.com Widilo 4,5 %, Hotels.com iGraal 4 %.",
+    "message": "Ce soir, il faudrait choisir un hôtel sur Hotels.com : le cashback iGraal de 9 % est le plus intéressant aujourd'hui. Ensuite : Accor Widilo 5 %, Hotels.com Widilo 4,5 %.",
     "best": {
-      "merchant": "accor",
-      "site": "Widilo",
-      "rate": 5.0
+      "merchant": "hotels-com",
+      "site": "iGraal",
+      "rate": 9.0
     },
     "ranking": [
+      {
+        "merchant": "hotels-com",
+        "site": "iGraal",
+        "rate": 9.0,
+        "upto": false
+      },
       {
         "merchant": "accor",
         "site": "Widilo",
@@ -158,12 +162,6 @@
         "merchant": "hotels-com",
         "site": "Widilo",
         "rate": 4.5,
-        "upto": false
-      },
-      {
-        "merchant": "hotels-com",
-        "site": "iGraal",
-        "rate": 4.0,
         "upto": false
       },
       {
