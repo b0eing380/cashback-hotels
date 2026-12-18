@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17T21:44+01:00",
+  "updated": "2026-12-18T15:37+01:00",
   "merchants": {
     "hotels-com": "Hotels.com",
     "accor": "Accor",
@@ -17,6 +17,7 @@
       "ambiguous": true,
       "candidates": [
         4.0,
+        14.0,
         4.0,
         4.0,
         4.0,
@@ -26,11 +27,11 @@
         4.0,
         4.0,
         10.0,
-        14.0,
+        10.0,
         4.0
       ],
       "error": null,
-      "context": "Code promo Hotels.com + 4 % Cashback | décembre 2026 Fortuneo - Co"
+      "context": "Code promo Hotels.com + 4 % Cashback | décembre 2026 TEMU Jusqu'à "
     },
     {
       "site": "iGraal",
@@ -42,19 +43,20 @@
       "ambiguous": true,
       "candidates": [
         4.0,
-        4.0,
-        4.0,
-        4.0,
-        4.0,
-        4.0,
-        4.0,
-        4.0,
-        4.0,
         14.0,
+        4.0,
+        4.0,
+        4.0,
+        4.0,
+        4.0,
+        4.0,
+        4.0,
+        4.0,
+        10.0,
         4.0
       ],
       "error": null,
-      "context": "Code promo Accor Hotel + 4 % Cashback | décembre 2026 Fortuneo - Co"
+      "context": "Code promo Accor Hotel + 4 % Cashback | décembre 2026 TEMU Jusqu'à "
     },
     {
       "site": "iGraal",
@@ -66,14 +68,15 @@
       "ambiguous": true,
       "candidates": [
         3.5,
-        3.5,
-        3.5,
-        3.5,
         14.0,
+        3.5,
+        3.5,
+        3.5,
+        10.0,
         3.5
       ],
       "error": null,
-      "context": "Code promo Accor Belgique + 3,5 % Cashback | décembre 2026 Fortuneo - Co"
+      "context": "Code promo Accor Belgique + 3,5 % Cashback | décembre 2026 TEMU Jusqu'à "
     },
     {
       "site": "iGraal",
@@ -85,81 +88,61 @@
       "ambiguous": true,
       "candidates": [
         1.7,
-        1.7,
-        1.7,
-        1.7,
-        1.7,
-        1.7,
-        1.7,
         14.0,
+        1.7,
+        1.7,
+        1.7,
+        1.7,
+        1.7,
+        1.7,
+        10.0,
         1.7
       ],
       "error": null,
-      "context": "Code promo Marriott + 1,7 % Cashback | décembre 2026 Fortuneo - Co"
+      "context": "Code promo Marriott + 1,7 % Cashback | décembre 2026 TEMU Jusqu'à "
     },
     {
       "site": "Widilo",
       "merchant": "hotels-com",
       "url": "https://www.widilo.fr/code-promo/hotels-com",
       "app_url": null,
-      "rate": 4.5,
+      "rate": null,
       "upto": false,
       "ambiguous": false,
-      "candidates": [
-        4.5
-      ],
-      "error": null,
-      "context": "élection Widilo Cashback Hotels.com Jusqu'à 2,25% 4,5% remboursés sur votre achat +5€ offerts à l'inscription J"
+      "candidates": [],
+      "error": "Aucun taux reconnu dans la page"
     },
     {
       "site": "Widilo",
       "merchant": "accor",
       "url": "https://www.widilo.fr/code-promo/all-accor-live-limitless",
       "app_url": null,
-      "rate": 5.0,
-      "upto": true,
+      "rate": null,
+      "upto": false,
       "ambiguous": false,
-      "candidates": [
-        5.0
-      ],
-      "error": null,
-      "context": "ection Widilo Cashback ALL - Accor Live Limitless 5% remboursés sur votre achat +5€ offerts à l'inscription J"
+      "candidates": [],
+      "error": "Aucun taux reconnu dans la page"
     },
     {
       "site": "Widilo",
       "merchant": "marriott",
       "url": "https://www.widilo.fr/code-promo/marriott-international",
       "app_url": null,
-      "rate": 1.0,
+      "rate": null,
       "upto": false,
       "ambiguous": false,
-      "candidates": [
-        1.0
-      ],
-      "error": null,
-      "context": " l'Avent Widilo ! Cashback Marriott International 1% remboursés sur votre achat +5€ offerts à l'inscription J"
+      "candidates": [],
+      "error": "Aucun taux reconnu dans la page"
     }
   ],
   "recommendation": {
-    "message": "Ce soir, il faudrait choisir un hôtel sur Accor : le cashback Widilo de 5 % est le plus intéressant aujourd'hui. Ensuite : Hotels.com Widilo 4,5 %, Hotels.com iGraal 4 %.",
+    "message": "Ce soir, il faudrait choisir un hôtel sur Hotels.com : le cashback iGraal de 4 % est le plus intéressant aujourd'hui. Ensuite : Accor iGraal 4 %, Accor Belgique iGraal 3,5 %. (3 source(s) non relevée(s).)",
     "best": {
-      "merchant": "accor",
-      "site": "Widilo",
-      "rate": 5.0
+      "merchant": "hotels-com",
+      "site": "iGraal",
+      "rate": 4.0
     },
     "ranking": [
-      {
-        "merchant": "accor",
-        "site": "Widilo",
-        "rate": 5.0,
-        "upto": true
-      },
-      {
-        "merchant": "hotels-com",
-        "site": "Widilo",
-        "rate": 4.5,
-        "upto": false
-      },
       {
         "merchant": "hotels-com",
         "site": "iGraal",
@@ -183,14 +166,12 @@
         "site": "iGraal",
         "rate": 1.7,
         "upto": false
-      },
-      {
-        "merchant": "marriott",
-        "site": "Widilo",
-        "rate": 1.0,
-        "upto": false
       }
     ],
-    "missing": []
+    "missing": [
+      "Hotels.com / Widilo",
+      "Accor / Widilo",
+      "Marriott / Widilo"
+    ]
   }
 }
