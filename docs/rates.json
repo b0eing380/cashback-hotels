@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20T15:39+01:00",
+  "updated": "2026-12-21T15:43+01:00",
   "merchants": {
     "hotels-com": "Hotels.com",
     "accor": "Accor",
@@ -12,25 +12,24 @@
       "merchant": "hotels-com",
       "url": "https://fr.igraal.com/codes-promo/hotels-com/bon-de-reduction",
       "app_url": null,
-      "rate": 4.0,
+      "rate": 8.0,
       "upto": false,
       "ambiguous": true,
       "candidates": [
-        4.0,
-        4.0,
-        4.0,
-        4.0,
-        4.0,
-        4.0,
-        4.0,
-        4.0,
+        8.0,
+        8.0,
+        8.0,
+        8.0,
+        8.0,
+        8.0,
+        8.0,
+        8.0,
         4.0,
         10.0,
-        13.0,
-        4.0
+        8.0
       ],
       "error": null,
-      "context": "Code promo Hotels.com + 4 % Cashback | décembre 2026 Revolut Bank "
+      "context": "Code promo Hotels.com + 8 % Cashback | décembre 2026 Fortuneo - Co"
     },
     {
       "site": "iGraal",
@@ -39,7 +38,7 @@
       "app_url": null,
       "rate": 4.0,
       "upto": true,
-      "ambiguous": true,
+      "ambiguous": false,
       "candidates": [
         4.0,
         4.0,
@@ -50,11 +49,10 @@
         4.0,
         4.0,
         4.0,
-        13.0,
         4.0
       ],
       "error": null,
-      "context": "Code promo Accor Hotel + 4 % Cashback | décembre 2026 Revolut Bank "
+      "context": "Code promo Accor Hotel + 4 % Cashback | décembre 2026 Fortuneo - Co"
     },
     {
       "site": "iGraal",
@@ -63,17 +61,16 @@
       "app_url": null,
       "rate": 3.5,
       "upto": true,
-      "ambiguous": true,
+      "ambiguous": false,
       "candidates": [
         3.5,
         3.5,
         3.5,
         3.5,
-        13.0,
         3.5
       ],
       "error": null,
-      "context": "Code promo Accor Belgique + 3,5 % Cashback | décembre 2026 Revolut Bank "
+      "context": "Code promo Accor Belgique + 3,5 % Cashback | décembre 2026 Fortuneo - Co"
     },
     {
       "site": "iGraal",
@@ -82,7 +79,7 @@
       "app_url": null,
       "rate": 1.7,
       "upto": false,
-      "ambiguous": true,
+      "ambiguous": false,
       "candidates": [
         1.7,
         1.7,
@@ -91,11 +88,10 @@
         1.7,
         1.7,
         1.7,
-        13.0,
         1.7
       ],
       "error": null,
-      "context": "Code promo Marriott + 1,7 % Cashback | décembre 2026 Revolut Bank "
+      "context": "Code promo Marriott + 1,7 % Cashback | décembre 2026 Fortuneo - Co"
     },
     {
       "site": "Widilo",
@@ -141,13 +137,19 @@
     }
   ],
   "recommendation": {
-    "message": "Ce soir, il faudrait choisir un hôtel sur Accor : le cashback Widilo de 5 % est le plus intéressant aujourd'hui. Ensuite : Hotels.com Widilo 4,5 %, Hotels.com iGraal 4 %.",
+    "message": "Ce soir, il faudrait choisir un hôtel sur Hotels.com : le cashback iGraal de 8 % est le plus intéressant aujourd'hui. Ensuite : Accor Widilo 5 %, Hotels.com Widilo 4,5 %.",
     "best": {
-      "merchant": "accor",
-      "site": "Widilo",
-      "rate": 5.0
+      "merchant": "hotels-com",
+      "site": "iGraal",
+      "rate": 8.0
     },
     "ranking": [
+      {
+        "merchant": "hotels-com",
+        "site": "iGraal",
+        "rate": 8.0,
+        "upto": false
+      },
       {
         "merchant": "accor",
         "site": "Widilo",
@@ -158,12 +160,6 @@
         "merchant": "hotels-com",
         "site": "Widilo",
         "rate": 4.5,
-        "upto": false
-      },
-      {
-        "merchant": "hotels-com",
-        "site": "iGraal",
-        "rate": 4.0,
         "upto": false
       },
       {
