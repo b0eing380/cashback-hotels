@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22T15:40+01:00",
+  "updated": "2026-12-23T15:41+01:00",
   "merchants": {
     "hotels-com": "Hotels.com",
     "accor": "Accor",
@@ -17,7 +17,7 @@
       "ambiguous": true,
       "candidates": [
         4.0,
-        6.75,
+        4.0,
         4.0,
         4.0,
         4.0,
@@ -27,11 +27,11 @@
         4.0,
         4.0,
         10.0,
-        6.75,
+        3.0,
         4.0
       ],
       "error": null,
-      "context": "Code promo Hotels.com + 4 % Cashback | décembre 2026 LEGO® Jusqu'à"
+      "context": "Code promo Hotels.com + 4 % Cashback | décembre 2026 Santevet 100 "
     },
     {
       "site": "iGraal",
@@ -43,7 +43,6 @@
       "ambiguous": true,
       "candidates": [
         4.0,
-        6.75,
         4.0,
         4.0,
         4.0,
@@ -52,11 +51,11 @@
         4.0,
         4.0,
         4.0,
-        6.75,
+        3.0,
         4.0
       ],
       "error": null,
-      "context": "Code promo Accor Hotel + 4 % Cashback | décembre 2026 LEGO® Jusqu'à"
+      "context": "Code promo Accor Hotel + 4 % Cashback | décembre 2026 Santevet 100 "
     },
     {
       "site": "iGraal",
@@ -68,15 +67,14 @@
       "ambiguous": true,
       "candidates": [
         3.5,
-        6.75,
         3.5,
         3.5,
         3.5,
-        6.75,
+        3.0,
         3.5
       ],
       "error": null,
-      "context": "Code promo Accor Belgique + 3,5 % Cashback | décembre 2026 LEGO® Jusqu'à"
+      "context": "Code promo Accor Belgique + 3,5 % Cashback | décembre 2026 Santevet 100 "
     },
     {
       "site": "iGraal",
@@ -88,18 +86,17 @@
       "ambiguous": true,
       "candidates": [
         1.7,
-        6.75,
         1.7,
         1.7,
         1.7,
         1.7,
         1.7,
         1.7,
-        6.75,
+        3.0,
         1.7
       ],
       "error": null,
-      "context": "Code promo Marriott + 1,7 % Cashback | décembre 2026 LEGO® Jusqu'à"
+      "context": "Code promo Marriott + 1,7 % Cashback | décembre 2026 Santevet 100 "
     },
     {
       "site": "Widilo",
@@ -120,32 +117,44 @@
       "merchant": "accor",
       "url": "https://www.widilo.fr/code-promo/all-accor-live-limitless",
       "app_url": null,
-      "rate": null,
-      "upto": false,
+      "rate": 5.0,
+      "upto": true,
       "ambiguous": false,
-      "candidates": [],
-      "error": "Aucun taux reconnu dans la page"
+      "candidates": [
+        5.0
+      ],
+      "error": null,
+      "context": "ection Widilo Cashback ALL - Accor Live Limitless 5% remboursés sur votre achat +5€ offerts à l'inscription J"
     },
     {
       "site": "Widilo",
       "merchant": "marriott",
       "url": "https://www.widilo.fr/code-promo/marriott-international",
       "app_url": null,
-      "rate": null,
+      "rate": 1.0,
       "upto": false,
       "ambiguous": false,
-      "candidates": [],
-      "error": "Aucun taux reconnu dans la page"
+      "candidates": [
+        1.0
+      ],
+      "error": null,
+      "context": " l'Avent Widilo ! Cashback Marriott International 1% remboursés sur votre achat +5€ offerts à l'inscription J"
     }
   ],
   "recommendation": {
-    "message": "Ce soir, il faudrait choisir un hôtel sur Hotels.com : le cashback Widilo de 4,5 % est le plus intéressant aujourd'hui. Ensuite : Hotels.com iGraal 4 %, Accor iGraal 4 %. (2 source(s) non relevée(s).)",
+    "message": "Ce soir, il faudrait choisir un hôtel sur Accor : le cashback Widilo de 5 % est le plus intéressant aujourd'hui. Ensuite : Hotels.com Widilo 4,5 %, Hotels.com iGraal 4 %.",
     "best": {
-      "merchant": "hotels-com",
+      "merchant": "accor",
       "site": "Widilo",
-      "rate": 4.5
+      "rate": 5.0
     },
     "ranking": [
+      {
+        "merchant": "accor",
+        "site": "Widilo",
+        "rate": 5.0,
+        "upto": true
+      },
       {
         "merchant": "hotels-com",
         "site": "Widilo",
@@ -175,11 +184,14 @@
         "site": "iGraal",
         "rate": 1.7,
         "upto": false
+      },
+      {
+        "merchant": "marriott",
+        "site": "Widilo",
+        "rate": 1.0,
+        "upto": false
       }
     ],
-    "missing": [
-      "Accor / Widilo",
-      "Marriott / Widilo"
-    ]
+    "missing": []
   }
 }
