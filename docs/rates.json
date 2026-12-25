@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T15:39+01:00",
+  "updated": "2026-12-25T15:37+01:00",
   "merchants": {
     "hotels-com": "Hotels.com",
     "accor": "Accor",
@@ -28,10 +28,11 @@
         4.0,
         4.0,
         10.0,
+        3.0,
         4.0
       ],
       "error": null,
-      "context": "Code promo Hotels.com + 4 % Cashback | décembre 2026 Samsung 15% d"
+      "context": "Code promo Hotels.com + 4 % Cashback | décembre 2026 Dolce Gusto J"
     },
     {
       "site": "iGraal",
@@ -52,10 +53,11 @@
         4.0,
         4.0,
         4.0,
+        5.0,
         4.0
       ],
       "error": null,
-      "context": "Code promo Accor Hotel + 4 % Cashback | décembre 2026 Samsung 15% d"
+      "context": "Code promo Accor Hotel + 4 % Cashback | décembre 2026 Dolce Gusto J"
     },
     {
       "site": "iGraal",
@@ -71,10 +73,11 @@
         3.5,
         3.5,
         3.5,
+        5.0,
         3.5
       ],
       "error": null,
-      "context": "Code promo Accor Belgique + 3,5 % Cashback | décembre 2026 Samsung 15% d"
+      "context": "Code promo Accor Belgique + 3,5 % Cashback | décembre 2026 Dolce Gusto J"
     },
     {
       "site": "iGraal",
@@ -93,10 +96,11 @@
         1.7,
         1.7,
         1.7,
+        5.0,
         1.7
       ],
       "error": null,
-      "context": "Code promo Marriott + 1,7 % Cashback | décembre 2026 Samsung 15% d"
+      "context": "Code promo Marriott + 1,7 % Cashback | décembre 2026 Dolce Gusto J"
     },
     {
       "site": "Widilo",
@@ -138,7 +142,7 @@
         1.0
       ],
       "error": null,
-      "context": " l'Avent Widilo ! Cashback Marriott International 1% remboursés sur votre achat +5€ offerts à l'inscription J"
+      "context": "es En savoir plus Cashback Marriott International 1% remboursés sur votre achat +5€ offerts à l'inscription J"
     }
   ],
   "recommendation": {
