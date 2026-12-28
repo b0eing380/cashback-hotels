@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27T15:25+01:00",
+  "updated": "2026-12-28T15:45+01:00",
   "merchants": {
     "hotels-com": "Hotels.com",
     "accor": "Accor",
@@ -17,8 +17,6 @@
       "ambiguous": true,
       "candidates": [
         4.0,
-        7.0,
-        7.0,
         4.0,
         4.0,
         4.0,
@@ -33,7 +31,7 @@
         4.0
       ],
       "error": null,
-      "context": "Code promo Hotels.com + 4 % Cashback | décembre 2026 Groupon Jusqu"
+      "context": "Code promo Hotels.com + 4 % Cashback | décembre 2026 Fortuneo - Co"
     },
     {
       "site": "iGraal",
@@ -45,8 +43,6 @@
       "ambiguous": true,
       "candidates": [
         4.0,
-        7.0,
-        7.0,
         4.0,
         4.0,
         4.0,
@@ -55,11 +51,11 @@
         4.0,
         4.0,
         4.0,
-        14.0,
+        3.0,
         4.0
       ],
       "error": null,
-      "context": "Code promo Accor Hotel + 4 % Cashback | décembre 2026 Groupon Jusqu"
+      "context": "Code promo Accor Hotel + 4 % Cashback | décembre 2026 Fortuneo - Co"
     },
     {
       "site": "iGraal",
@@ -71,16 +67,14 @@
       "ambiguous": true,
       "candidates": [
         3.5,
-        7.0,
-        7.0,
         3.5,
         3.5,
         3.5,
-        14.0,
+        3.0,
         3.5
       ],
       "error": null,
-      "context": "Code promo Accor Belgique + 3,5 % Cashback | décembre 2026 Groupon Jusqu"
+      "context": "Code promo Accor Belgique + 3,5 % Cashback | décembre 2026 Fortuneo - Co"
     },
     {
       "site": "iGraal",
@@ -92,19 +86,17 @@
       "ambiguous": true,
       "candidates": [
         1.7,
-        7.0,
-        7.0,
         1.7,
         1.7,
         1.7,
         1.7,
         1.7,
         1.7,
-        14.0,
+        3.0,
         1.7
       ],
       "error": null,
-      "context": "Code promo Marriott + 1,7 % Cashback | décembre 2026 Groupon Jusqu"
+      "context": "Code promo Marriott + 1,7 % Cashback | décembre 2026 Fortuneo - Co"
     },
     {
       "site": "Widilo",
