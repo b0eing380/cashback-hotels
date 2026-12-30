@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29T15:39+01:00",
+  "updated": "2026-12-30T15:42+01:00",
   "merchants": {
     "hotels-com": "Hotels.com",
     "accor": "Accor",
@@ -17,7 +17,6 @@
       "ambiguous": true,
       "candidates": [
         4.0,
-        9.5,
         4.0,
         4.0,
         4.0,
@@ -27,11 +26,11 @@
         4.0,
         4.0,
         4.0,
-        9.5,
+        15.0,
         4.0
       ],
       "error": null,
-      "context": "Code promo Hotels.com + 4 % Cashback | décembre 2026 Agoda Offre d"
+      "context": "Code promo Hotels.com + 4 % Cashback | décembre 2026 Santevet 100 "
     },
     {
       "site": "iGraal",
@@ -43,7 +42,6 @@
       "ambiguous": true,
       "candidates": [
         4.0,
-        9.5,
         4.0,
         4.0,
         4.0,
@@ -52,11 +50,11 @@
         4.0,
         4.0,
         4.0,
-        9.5,
+        15.0,
         4.0
       ],
       "error": null,
-      "context": "Code promo Accor Hotel + 4 % Cashback | décembre 2026 Agoda Offre d"
+      "context": "Code promo Accor Hotel + 4 % Cashback | décembre 2026 Santevet 100 "
     },
     {
       "site": "iGraal",
@@ -68,15 +66,14 @@
       "ambiguous": true,
       "candidates": [
         3.5,
-        9.5,
         3.5,
         3.5,
         3.5,
-        9.5,
+        15.0,
         3.5
       ],
       "error": null,
-      "context": "Code promo Accor Belgique + 3,5 % Cashback | décembre 2026 Agoda Offre d"
+      "context": "Code promo Accor Belgique + 3,5 % Cashback | décembre 2026 Santevet 100 "
     },
     {
       "site": "iGraal",
@@ -88,18 +85,17 @@
       "ambiguous": true,
       "candidates": [
         1.7,
-        9.5,
         1.7,
         1.7,
         1.7,
         1.7,
         1.7,
         1.7,
-        9.5,
+        15.0,
         1.7
       ],
       "error": null,
-      "context": "Code promo Marriott + 1,7 % Cashback | décembre 2026 Agoda Offre d"
+      "context": "Code promo Marriott + 1,7 % Cashback | décembre 2026 Santevet 100 "
     },
     {
       "site": "Widilo",
